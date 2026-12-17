@@ -140,16 +140,6 @@ function getPreparedProducts(products, query, category, sortDirection) {
   return result;
 }
 
-console.log(getProductTitles(products));
-console.table(getAvailableProducts(products));
-console.table(searchProducts(products, 'ко'));
-console.table(filterProductsByCategory(products, 'kitchen'));
-console.table(sortProductsByPrice(products, 'asc'));
-console.log(findProductById(products, 3));
-console.log(calculateTotalPrice(products));
-console.log(countAvailableProducts(products));
-console.log(calculateAveragePrice(products));
-console.table(getPreparedProducts(products, 'ко', 'kitchen', 'asc'));
 
 const messageElement = document.querySelector('.js-message');
 const productOutputElement = document.querySelector('.product-output');
@@ -165,6 +155,110 @@ if (productOutputElement) {
     `Средняя цена: ${calculateAveragePrice(products)} руб.`,
     `Результатов поиска "ко": ${searchProducts(products, 'ко').length}`
   ].join('\n');
+}
+function formatPrice(price) {
+  return `${price.toLocaleString('ru-RU')} руб.`;
+}
+function createProductCard(product) {
+  const card = document.createElement('article');
+  card.classList.add('product-card');
+
+  const image = document.createElement('img');
+  image.classList.add('product-card__image');
+  image.src = product.image;
+  image.alt = product.title;
+
+  const title = document.createElement('h3');
+  title.classList.add('product-card__title');
+  title.textContent = product.title;
+
+  const description = document.createElement('p');
+  description.classList.add('product-card__description');
+  description.textContent = product.description;
+
+  const price = document.createElement('p');
+  price.classList.add('product-card__price');
+  price.textContent = formatPrice(product.price);
+
+  const status = document.createElement('p');
+  status.classList.add('product-card__status');
+  status.textContent = product.isAvailable ? 'В наличии' : 'Нет в наличии';
+
+  const button = document.createElement('button');
+  button.classList.add('product-card__button');
+  button.type = 'button';
+  button.textContent = 'В корзину';
+  button.dataset.action = 'add-to-cart';
+  button.dataset.productId = String(product.id);
+
+  if (!product.isAvailable) {
+    button.disabled = true;
+    button.textContent = 'Недоступно';
+  }
+
+  card.append(image, title, description, price, status, button);
+
+  return card;
+}
+function renderProducts(productsToRender) {
+  productsContainer.textContent = '';
+
+  if (catalogCount) {
+    catalogCount.textContent = `Найдено товаров: ${productsToRender.length}`;
+  }
+
+  if (catalogEmpty) {
+    catalogEmpty.hidden = productsToRender.length > 0;
+  }
+
+  productsToRender.forEach((product) => {
+    const card = createProductCard(product);
+    productsContainer.append(card);
+  });
+}
+function updateCatalog() {
+  const preparedProducts = getPreparedProducts(products, catalogState);
+  renderProducts(preparedProducts);
+}
+if (searchInput) {
+  searchInput.addEventListener('input', (event) => {
+    catalogState.query = event.target.value;
+    updateCatalog();
+  });
+}
+if (categoryFilter) {
+  categoryFilter.addEventListener('change', (event) => {
+    catalogState.category = event.target.value;
+    updateCatalog();
+  });
+}
+if (sortSelect) {
+  sortSelect.addEventListener('change', (event) => {
+    catalogState.sort = event.target.value;
+    updateCatalog();
+  });
+}
+if (productsContainer) {
+  updateCatalog();
+}
+if (productsContainer) {
+  productsContainer.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-action="add-to-cart"]');
+
+    if (!button) {
+      return;
+    }
+
+    const productId = Number(button.dataset.productId);
+    const selectedProduct = products.find((product) => product.id === productId);
+
+    if (!selectedProduct) {
+      console.warn('Товар не найден:', productId);
+      return;
+    }
+
+    console.log(`Товар добавлен в корзину: ${selectedProduct.title}`);
+  });
 }
 
 
