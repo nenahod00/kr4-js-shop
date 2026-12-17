@@ -10,7 +10,9 @@
   <meta name="description" content="Каталог товаров учебного интернет-магазина.">
   <title>Каталог товаров — Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 
 </head>
 <body>
@@ -53,43 +55,44 @@
   <span class="breadcrumbs__current">Каталог</span>
 </nav>
 
-    <section class="catalog-layout">
-  <aside class="catalog-filters">
-    <h2>Фильтры</h2>
+    <section class="catalog-controls" aria-label="Управление каталогом">
+  <div class="catalog-controls__group">
+    <label for="catalog-search">Поиск товара</label>
+    <input
+      id="catalog-search"
+      class="catalog-controls__input"
+      type="search"
+      placeholder="Введите название товара"
+      autocomplete="off"
+    >
+  </div>
 
-    <form class="filters-form" action="#" method="get">
-      <fieldset>
-        <legend>Категория</legend>
+  <div class="catalog-controls__group">
+    <label for="category-filter">Категория</label>
+    <select id="category-filter" class="catalog-controls__select">
+      <option value="all">Все категории</option>
+      <option value="kitchen">Кухня</option>
+      <option value="home">Дом</option>
+      <option value="electronics">Электроника</option>
+    </select>
+  </div>
 
-        <label>
-          <input type="checkbox" name="category" value="all">
-          Все товары
-        </label>
+  <div class="catalog-controls__group">
+    <label for="sort-select">Сортировка</label>
+    <select id="sort-select" class="catalog-controls__select">
+      <option value="default">По умолчанию</option>
+      <option value="price-asc">Сначала дешевле</option>
+      <option value="price-desc">Сначала дороже</option>
+      <option value="title-asc">По названию А-Я</option>
+    </select>
+  </div>
+</section>
 
-        <label>
-          <input type="checkbox" name="category" value="popular">
-          Популярные
-        </label>
+<p class="catalog-count" aria-live="polite"></p>
+<p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
 
-        <label>
-          <input type="checkbox" name="category" value="new">
-          Новинки
-        </label>
-      </fieldset>
+<div class="products-grid" data-products-container></div>
 
-      <fieldset>
-        <legend>Цена</legend>
-
-        <label for="price-from">От</label>
-        <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
-        <label for="price-to">До</label>
-        <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-      </fieldset>
-
-      <button class="button" type="submit">Применить</button>
-    </form>
-  </aside>
 
   <section class="catalog-products">
     <h2>Список товаров</h2>
@@ -98,6 +101,12 @@
       <!-- Карточки товаров -->
     </div>
   </section>
+
+<p class="catalog-count" aria-live="polite"></p>
+<p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
+
+<div class="products-grid" data-products-container></div>
+
 </section>
 
     <section class="section">
