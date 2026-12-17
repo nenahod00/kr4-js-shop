@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Форма заявки — Магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="main">
+    <section class="section">
+      <div>
+        <div class="product-card">
+          <div>
+            <h1 class="order-dialog__title">Форма заявки</h1>
+          </div>
+
+          <div>
+            <div class="aside-info" role="alert">
+              Заполните форму. Поля со звёздочкой являются обязательными.
+            </div>
+
+            <form>
+              <div class="order-form">
+                <div class="form-field order-form__group">
+                  <label for="order-name">Имя *</label>
+                  <input id="order-name" name="name" type="text" class="order-form__input" required>
+                </div>
+
+                <div class="form-field order-form__group">
+                  <label for="order-email">E-mail *</label>
+                  <input id="order-email" name="email" type="email" class="order-form__input" required>
+                </div>
+
+                <div class="form-field order-form__group">
+                  <label for="order-phone">Телефон</label>
+                  <div>
+                    <small>+7</small>
+                    <input id="order-phone" name="phone" type="tel" class="order-form__input" placeholder="900 000-00-00">
+                  </div>
+                </div>
+
+                <div class="form-field order-form__group">
+                  <label for="order-product">Товар</label>
+                  <select id="order-product" name="product" class="order-form__select">
+                    <option selected>Выберите товар</option>
+                    <option value="product-1">Товар 1</option>
+                    <option value="product-2">Товар 2</option>
+                    <option value="product-3">Товар 3</option>
+                  </select>
+                </div>
+
+                <div class="form-field order-form__group order-form__group--wide">
+                  <label for="order-comment">Комментарий</label>
+                  <textarea id="order-comment" name="comment" class="order-form__textarea" rows="4"></textarea>
+                </div>
+
+                <div class="form-field order-form__group order-form__group--wide">
+                  <div>
+                    <input id="order-agree" type="checkbox" required>
+                    <label for="order-agree">
+                      Я согласен на обработку данных *
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-actions order-form__group--wide">
+                  <button class="button button--primary" type="submit">
+                    Отправить заявку
+                  </button>
+                  <button class="button button--secondary" type="reset">
+                    Очистить
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
